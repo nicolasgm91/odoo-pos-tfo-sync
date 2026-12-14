@@ -1,0 +1,1046 @@
+/* ============================================================================
+   Middleware de Integración Odoo POS - App TFO
+   Hoja de estilos del prototipo (CSS3 puro, sin preprocesadores).
+
+   Paleta basada en el tema institucional de App TFO (indigo + Outfit) para que
+   el prototipo se perciba como parte del mismo producto.
+   ========================================================================== */
+
+:root {
+  --tfo-indigo: #3f51b5;
+  --tfo-indigo-dark: #283593;
+  --tfo-indigo-darker: #1a237e;
+  --tfo-indigo-light: #e8eaf6;
+  --tfo-indigo-soft: #c5cae9;
+
+  --tfo-bg: #f4f5fb;
+  --tfo-surface: #ffffff;
+  --tfo-border: #e3e6f0;
+  --tfo-text: #1c2237;
+  --tfo-muted: #6d7488;
+
+  --tfo-success: #15803d;
+  --tfo-success-soft: #dcfce7;
+  --tfo-warning: #b45309;
+  --tfo-warning-soft: #fef3c7;
+  --tfo-danger: #b91c1c;
+  --tfo-danger-soft: #fee2e2;
+  --tfo-info: #1d4ed8;
+  --tfo-info-soft: #dbeafe;
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-card: 0 1px 2px rgba(28, 34, 55, 0.04), 0 8px 24px -18px rgba(28, 34, 55, 0.35);
+  --shadow-header: 0 18px 40px -24px rgba(26, 35, 126, 0.75);
+
+  --font-sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--tfo-text);
+  background-color: var(--tfo-bg);
+  background-image:
+    radial-gradient(900px 420px at 12% -8%, rgba(63, 81, 181, 0.12), transparent 70%),
+    radial-gradient(700px 360px at 92% 0%, rgba(92, 107, 192, 0.1), transparent 68%);
+  background-repeat: no-repeat;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--tfo-indigo-dark);
+}
+
+/* ----------------------------------------------------------------------------
+   Encabezado
+   -------------------------------------------------------------------------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  padding: 0.7rem 0;
+  margin-bottom: 0;
+  color: #fff;
+  background: linear-gradient(120deg, var(--tfo-indigo-darker) 0%, var(--tfo-indigo) 58%, #5c6bc0 100%);
+  box-shadow: 0 12px 28px -22px rgba(26, 35, 126, 0.9);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(4px);
+  flex: 0 0 auto;
+}
+
+.app-title {
+  margin: 0;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.app-subtitle {
+  margin-top: 0.1rem;
+  font-size: 0.73rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pill code {
+  color: #fff;
+  font-size: 0.78rem;
+}
+
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
+}
+
+/* ----------------------------------------------------------------------------
+   Tarjetas genéricas
+   -------------------------------------------------------------------------- */
+.card {
+  border: 1px solid var(--tfo-border);
+  border-radius: var(--radius-lg);
+  background: var(--tfo-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.card-header-custom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.35rem;
+  background: transparent;
+  border-bottom: 1px solid var(--tfo-border);
+}
+
+.card-title-custom {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.card-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--tfo-muted);
+}
+
+.card-footer-custom {
+  padding: 0.7rem 1.35rem;
+  font-size: 0.76rem;
+  color: var(--tfo-muted);
+  background: #fafbff;
+  border-top: 1px solid var(--tfo-border);
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
+
+.badge-soft {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--tfo-indigo-dark);
+  background: var(--tfo-indigo-light);
+  border: 1px solid var(--tfo-indigo-soft);
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------------------
+   Barra de acciones
+   -------------------------------------------------------------------------- */
+.toolbar-card {
+  margin-top: 1.6rem;
+}
+
+.toolbar-card .card-body {
+  padding: 1.1rem 1.35rem;
+}
+
+.btn-sync {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.35rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #fff;
+  background: linear-gradient(120deg, var(--tfo-indigo-dark), var(--tfo-indigo));
+  border: 1px solid transparent;
+  border-radius: 999px;
+  box-shadow: 0 10px 20px -12px rgba(40, 53, 147, 0.9);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn-sync:hover:not(:disabled),
+.btn-sync:focus-visible:not(:disabled) {
+  color: #fff;
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px -12px rgba(40, 53, 147, 0.95);
+}
+
+.btn-sync:disabled {
+  color: #fff;
+  background: linear-gradient(120deg, #7986cb, #9fa8da);
+  box-shadow: none;
+  opacity: 1;
+  cursor: progress;
+}
+
+.btn-reset {
+  padding: 0.6rem 1.1rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  border-radius: 999px;
+  border-color: #d5d9e6;
+  color: var(--tfo-muted);
+}
+
+.btn-reset:hover,
+.btn-reset:focus-visible {
+  color: var(--tfo-indigo-dark);
+  background: var(--tfo-indigo-light);
+  border-color: var(--tfo-indigo-soft);
+}
+
+.toolbar-meta {
+  font-size: 0.82rem;
+  color: var(--tfo-muted);
+}
+
+.meta-label {
+  font-weight: 500;
+}
+
+.meta-value {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--tfo-text);
+}
+
+.meta-hint {
+  font-size: 0.76rem;
+  color: #8a90a3;
+}
+
+/* ----------------------------------------------------------------------------
+   Indicadores clave
+   -------------------------------------------------------------------------- */
+.stat-card {
+  height: 100%;
+  padding: 1.05rem 1.2rem;
+  background: var(--tfo-surface);
+  border: 1px solid var(--tfo-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.stat-label {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tfo-muted);
+}
+
+.stat-value {
+  margin: 0.35rem 0 0.15rem;
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--tfo-indigo-dark);
+}
+
+.stat-foot {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #969cb0;
+}
+
+/* ----------------------------------------------------------------------------
+   Tabla de kardex
+   -------------------------------------------------------------------------- */
+.kardex-table th,
+.bandeja-table th {
+  padding: 0.7rem 1.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a90a3;
+  background: #fafbff;
+  border-bottom: 1px solid var(--tfo-border);
+  white-space: nowrap;
+}
+
+.kardex-table td,
+.bandeja-table td {
+  padding: 0.8rem 1.35rem;
+  font-size: 0.88rem;
+  border-bottom: 1px solid #f0f2f9;
+  vertical-align: middle;
+}
+
+.kardex-table tbody tr:last-child td,
+.bandeja-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.kardex-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.kardex-table tbody tr:hover {
+  background: #f8f9ff;
+}
+
+.ingredient-name {
+  font-weight: 500;
+}
+
+.ingredient-id {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #9aa0b4;
+}
+
+.unit-tag {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.72rem;
+  color: var(--tfo-muted);
+  background: #f3f4fa;
+  border: 1px solid #e8eaf3;
+  border-radius: 999px;
+}
+
+.qty-cell {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.qty-cell--warn {
+  color: var(--tfo-warning);
+}
+
+.qty-cell--danger {
+  color: var(--tfo-danger);
+}
+
+.stock-flag {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.stock-flag--warn {
+  color: var(--tfo-warning);
+}
+
+.stock-flag--danger {
+  color: var(--tfo-danger);
+}
+
+.level-col {
+  min-width: 120px;
+}
+
+.level-track {
+  height: 7px;
+  width: 100%;
+  background: #eef0f8;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.level-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.45s ease, background-color 0.3s ease;
+}
+
+.level-fill--ok {
+  background: linear-gradient(90deg, #34d399, #15803d);
+}
+
+.level-fill--warn {
+  background: linear-gradient(90deg, #fbbf24, #b45309);
+}
+
+.level-fill--danger {
+  background: linear-gradient(90deg, #f87171, #b91c1c);
+}
+
+/* Resalta brevemente los ingredientes que cambió la última sincronización. */
+.kardex-table tr.is-moved {
+  animation: row-flash 1.4s ease-out;
+}
+
+@keyframes row-flash {
+  0% {
+    background-color: #e8eaf6;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 0.25rem 0 0.9rem;
+  border-radius: 50%;
+}
+
+.legend-dot:first-child {
+  margin-left: 0;
+}
+
+.legend-dot--ok {
+  background: #15803d;
+}
+
+.legend-dot--warn {
+  background: #b45309;
+}
+
+.legend-dot--danger {
+  background: #b91c1c;
+}
+
+/* ----------------------------------------------------------------------------
+   Mapeo de recetas (BOM)
+   -------------------------------------------------------------------------- */
+.bom-body {
+  padding: 1rem 1.35rem 1.15rem;
+}
+
+.bom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.bom-item {
+  padding: 0.7rem 0.85rem;
+  background: #fafbff;
+  border: 1px solid #eceefa;
+  border-radius: var(--radius-md);
+}
+
+.bom-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+.bom-product {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.bom-product-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.bom-id {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #9aa0b4;
+}
+
+.bom-type {
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.bom-type--bom {
+  color: var(--tfo-indigo-dark);
+  background: var(--tfo-indigo-light);
+  border: 1px solid var(--tfo-indigo-soft);
+}
+
+.bom-type--directo {
+  color: #0f766e;
+  background: #ccfbf1;
+  border: 1px solid #99f6e4;
+}
+
+.bom-components {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bom-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.73rem;
+  color: #4b5165;
+  background: #fff;
+  border: 1px solid #e6e9f4;
+  border-radius: 999px;
+}
+
+.bom-chip strong {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--tfo-indigo-dark);
+}
+
+.bom-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.7rem;
+  color: #8a90a3;
+}
+
+/* ----------------------------------------------------------------------------
+   Bandeja de ventas
+   -------------------------------------------------------------------------- */
+.bandeja-table td {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.order-id {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--tfo-text);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.status-badge--procesado {
+  color: var(--tfo-success);
+  background: var(--tfo-success-soft);
+}
+
+.status-badge--parcial {
+  color: var(--tfo-warning);
+  background: var(--tfo-warning-soft);
+}
+
+.status-badge--omitido {
+  color: #4b5165;
+  background: #eef0f6;
+}
+
+.empty-state {
+  padding: 1.6rem 1.35rem;
+  font-size: 0.82rem;
+  color: #8a90a3;
+  text-align: center;
+}
+
+/* ----------------------------------------------------------------------------
+   Consola de registros
+   -------------------------------------------------------------------------- */
+.console-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #dbe1f5;
+  background: #101528;
+  border: 1px solid #1d2440;
+  box-shadow: 0 18px 34px -26px rgba(16, 21, 40, 0.95);
+}
+
+.console-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid #1d2440;
+}
+
+.console-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
+}
+
+.console-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #eef1ff;
+}
+
+.console-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.1rem 0.45rem;
+  color: #aab3d6;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+}
+
+.console-body {
+  flex: 1 1 auto;
+  min-height: 260px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 0.85rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: #2f3a63 transparent;
+}
+
+.console-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.console-body::-webkit-scrollbar-thumb {
+  background: #2f3a63;
+  border-radius: 999px;
+}
+
+.console-empty {
+  margin: 0.5rem 0.25rem;
+  font-size: 0.8rem;
+  color: #6f78a0;
+}
+
+.log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log-entry {
+  display: grid;
+  grid-template-columns: 74px 96px 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid #3d4970;
+  border-radius: 6px;
+  animation: log-in 0.25s ease-out;
+}
+
+@keyframes log-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.log-time {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #7c86ad;
+  font-variant-numeric: tabular-nums;
+}
+
+.log-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.35rem;
+  text-align: center;
+  border-radius: 4px;
+}
+
+.log-message {
+  margin: 0;
+  color: #d5dbf0;
+  overflow-wrap: anywhere;
+}
+
+.log-message strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.log-entry--exito {
+  border-left-color: #22c55e;
+  background: rgba(34, 197, 94, 0.07);
+}
+
+.log-entry--exito .log-tag {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.16);
+}
+
+.log-entry--advertencia {
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.log-entry--advertencia .log-tag {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.16);
+}
+
+.log-entry--error {
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.log-entry--error .log-tag {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.16);
+}
+
+.log-entry--info {
+  border-left-color: #60a5fa;
+  background: rgba(96, 165, 250, 0.07);
+}
+
+.log-entry--info .log-tag {
+  color: #93c5fd;
+  background: rgba(96, 165, 250, 0.16);
+}
+
+.console-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.7rem 1.15rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid #1d2440;
+}
+
+.log-chip {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+}
+
+.log-chip--exito {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.14);
+}
+
+.log-chip--advertencia {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.log-chip--error {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.log-chip--info {
+  color: #93c5fd;
+  background: rgba(96, 165, 250, 0.14);
+}
+
+/* ----------------------------------------------------------------------------
+   Esqueletos de carga (mientras se espera la respuesta de Odoo)
+   -------------------------------------------------------------------------- */
+.skeleton {
+  display: block;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #eef0f8 25%, #e2e5f1 37%, #eef0f8 63%);
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.3s ease-in-out infinite;
+}
+
+.skeleton--sm {
+  height: 8px;
+  margin-top: 7px;
+}
+
+.skeleton--pill {
+  width: 64px;
+  height: 18px;
+}
+
+.skeleton--bar {
+  height: 7px;
+}
+
+.skeleton--value {
+  display: inline-block;
+  width: 72px;
+  height: 28px;
+  margin-top: 2px;
+  vertical-align: middle;
+}
+
+.skeleton-row td {
+  padding-top: 1.05rem;
+  padding-bottom: 1.05rem;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Modal informativa de reinicio
+   -------------------------------------------------------------------------- */
+.modal-tfo {
+  border: 1px solid var(--tfo-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 70px -34px rgba(16, 21, 40, 0.6);
+}
+
+.modal-tfo .modal-header {
+  padding: 1.05rem 1.35rem;
+  border-bottom: 1px solid var(--tfo-border);
+}
+
+.modal-tfo .modal-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.modal-tfo .modal-body {
+  padding: 1.15rem 1.35rem;
+  font-size: 0.89rem;
+  color: #4b5165;
+}
+
+.modal-tfo .modal-body p {
+  margin-bottom: 0.7rem;
+}
+
+.modal-tfo .modal-footer {
+  gap: 0.5rem;
+  padding: 0.9rem 1.35rem;
+  border-top: 1px solid var(--tfo-border);
+}
+
+.modal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: var(--tfo-indigo);
+}
+
+.lista-reinicio {
+  margin: 0 0 0.9rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86rem;
+}
+
+.lista-reinicio li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-bottom: 0.35rem;
+}
+
+.lista-reinicio li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tfo-indigo-soft);
+}
+
+.modal-nota {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.78rem;
+  color: var(--tfo-muted);
+  background: #f7f8fd;
+  border: 1px dashed #dfe3f1;
+  border-radius: 10px;
+}
+
+/* ----------------------------------------------------------------------------
+   Pie de página
+   -------------------------------------------------------------------------- */
+.app-footer {
+  margin-top: 2rem;
+  padding-top: 1.1rem;
+  font-size: 0.75rem;
+  color: #8a90a3;
+  border-top: 1px solid var(--tfo-border);
+  text-align: center;
+}
+
+/* ----------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+/* Por debajo del breakpoint de dos columnas el encabezado prioriza altura:
+   se ocultan los distintivos para que el título quede en una sola línea. */
+@media (max-width: 991.98px) {
+  .header-badges {
+    display: none;
+  }
+
+  .app-title {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .app-header {
+    padding: 0.6rem 0;
+  }
+
+  .app-subtitle {
+    display: none;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .toolbar-meta {
+    width: 100%;
+    text-align: left !important;
+  }
+
+  .btn-sync,
+  .btn-reset {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .kardex-table th,
+  .kardex-table td,
+  .bandeja-table th,
+  .bandeja-table td {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+
+  .level-col {
+    min-width: 80px;
+  }
+
+  .log-entry {
+    grid-template-columns: 62px 1fr;
+  }
+
+  .log-entry .log-tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .log-entry .log-message {
+    grid-column: 2;
+  }
+}
+
+/* Respeta la preferencia del usuario de reducir animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

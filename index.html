@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Middleware de Integración Odoo POS - App TFO</title>
+  <meta
+    name="description"
+    content="Prototipo académico Zero-Server de un middleware de integración entre Odoo POS y el inventario de App TFO."
+  />
+
+  <!-- Bootstrap 5 (vendorizado): estilos y bundle de JavaScript para la modal.
+       Se sirve localmente para que el prototipo funcione sin conexión a internet. -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css" />
+
+  <!-- Tipografías self-hosted (Outfit y JetBrains Mono, licencia SIL OFL 1.1) -->
+  <link rel="stylesheet" href="vendor/fonts/fonts.css" />
+
+  <!-- Hoja de estilos propia del prototipo -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       ENCABEZADO
+       ====================================================================== -->
+  <header class="app-header">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7h16" />
+              <path d="M4 12h10" />
+              <path d="M4 17h7" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </span>
+          <div>
+            <h1 class="app-title">Middleware de Integración Odoo POS - App TFO</h1>
+            <p class="app-subtitle mb-0">
+              Sincronización de ventas, explosión de recetas (BOM) y control de idempotencia
+            </p>
+          </div>
+        </div>
+
+        <div class="header-badges">
+          <span class="pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            Odoo <code>/json/2</code> simulado
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    <!-- ====================================================================
+         BARRA DE ACCIONES
+         ==================================================================== -->
+    <section class="card toolbar-card mb-4" aria-label="Acciones de sincronización">
+      <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button id="btnSync" type="button" class="btn btn-sync">
+            <span id="syncSpinner" class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+            <span id="syncLabel">Ejecutar Sincronización Manual</span>
+          </button>
+          <button id="btnReset" type="button" class="btn btn-outline-secondary btn-reset">
+            Reiniciar demo
+          </button>
+        </div>
+
+        <div class="toolbar-meta text-md-end">
+          <p class="mb-1">
+            <span class="meta-label">Última sincronización:</span>
+            <span id="lastSync" class="meta-value">sin ejecutar</span>
+          </p>
+          <p class="mb-0 meta-hint">
+            Ejecutá la sincronización dos veces seguidas para comprobar la idempotencia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         INDICADORES CLAVE
+         ==================================================================== -->
+    <section class="row g-3 mb-4" aria-label="Indicadores del sistema">
+      <div class="col-6 col-xl-3">
+        <article class="stat-card">
+          <p class="stat-label">Ingredientes en kardex</p>
+          <p class="stat-value" id="kpiItems">0</p>
+          <p class="stat-foot">SKUs controlados</p>
+        </article>
+      </div>
+      <div class="col-6 col-xl-3">
+        <article class="stat-card">
+          <p class="stat-label">Unidades disponibles</p>
+          <p class="stat-value" id="kpiUnidades">0</p>
+          <p class="stat-foot">Stock total en App TFO</p>
+        </article>
+      </div>
+      <div class="col-6 col-xl-3">
+        <article class="stat-card">
+          <p class="stat-label">Órdenes procesadas</p>
+          <p class="stat-value" id="kpiOrdenes">0</p>
+          <p class="stat-foot">Bandeja de ventas</p>
+        </article>
+      </div>
+      <div class="col-6 col-xl-3">
+        <article class="stat-card">
+          <p class="stat-label">Duplicados evitados</p>
+          <p class="stat-value" id="kpiDuplicados">0</p>
+          <p class="stat-foot">Garantía de idempotencia</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         KARDEX + MAPEO DE RECETAS
+         ==================================================================== -->
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-7">
+        <section class="card" aria-labelledby="kardexTitle">
+          <div class="card-header card-header-custom">
+            <div>
+              <h2 class="card-title-custom" id="kardexTitle">Estado del Kardex</h2>
+              <p class="card-subtitle">Inventario actual de App TFO, actualizado por cada venta</p>
+            </div>
+            <span class="badge badge-soft">App TFO</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table align-middle kardex-table mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Ingrediente</th>
+                  <th scope="col">Unidad</th>
+                  <th scope="col" class="text-end">Stock mínimo</th>
+                  <th scope="col" class="text-end">Disponible</th>
+                  <th scope="col" class="level-col">Nivel</th>
+                </tr>
+              </thead>
+              <tbody id="kardexBody">
+                <!-- Renderizado dinámico desde app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card-footer card-footer-custom">
+            <span class="legend-dot legend-dot--ok" aria-hidden="true"></span> Nivel saludable
+            <span class="legend-dot legend-dot--warn" aria-hidden="true"></span> Bajo stock
+            <span class="legend-dot legend-dot--danger" aria-hidden="true"></span> Crítico
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-5">
+        <section class="card" aria-labelledby="bomTitle">
+          <div class="card-header card-header-custom">
+            <div>
+              <h2 class="card-title-custom" id="bomTitle">Mapeo de Recetas (BOM)</h2>
+              <p class="card-subtitle">Producto de Odoo → ingredientes que consume</p>
+            </div>
+            <span class="badge badge-soft">mapeoBOM</span>
+          </div>
+
+          <div class="card-body bom-body">
+            <div id="bomList" class="bom-list">
+              <!-- Renderizado dinámico desde app.js -->
+            </div>
+          </div>
+
+          <div class="card-footer card-footer-custom">
+            Las cantidades de la receta se multiplican por la cantidad vendida.
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         BANDEJA DE VENTAS + CONSOLA DE LOGS
+         ==================================================================== -->
+    <div class="row g-4 mt-1 align-items-start">
+      <div class="col-lg-5">
+        <section class="card" aria-labelledby="bandejaTitle">
+          <div class="card-header card-header-custom">
+            <div>
+              <h2 class="card-title-custom" id="bandejaTitle">Bandeja de Ventas</h2>
+              <p class="card-subtitle">Órdenes de Odoo ya recibidas (Idempotent Receiver)</p>
+            </div>
+            <span class="badge badge-soft">bandejaVentas</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table align-middle bandeja-table mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Orden de Odoo</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col" class="text-center">Líneas</th>
+                  <th scope="col" class="text-end">Hora</th>
+                </tr>
+              </thead>
+              <tbody id="bandejaBody">
+                <!-- Renderizado dinámico desde app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="bandejaEmpty" class="empty-state">
+            Todavía no se procesaron órdenes. Ejecutá la sincronización manual.
+          </div>
+
+          <div class="card-footer card-footer-custom">
+            Cada <code>odoo_order_id</code> se procesa una única vez.
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-7">
+        <section class="card console-card" aria-labelledby="logTitle">
+          <div class="console-header">
+            <div class="d-flex align-items-center gap-2">
+              <span class="console-dot" aria-hidden="true"></span>
+              <h2 class="console-title" id="logTitle">Consola de registros</h2>
+              <span class="console-count" id="logCount">0</span>
+            </div>
+          </div>
+
+          <div
+            id="logConsole"
+            class="console-body"
+            role="log"
+            aria-live="polite"
+            aria-label="Registros cronológicos del sistema"
+          >
+            <p class="console-empty" id="logEmpty">
+              Sin eventos. Ejecutá la sincronización para ver el detalle del proceso.
+            </p>
+            <ul id="logList" class="log-list">
+              <!-- Renderizado dinámico desde app.js -->
+            </ul>
+          </div>
+
+          <div class="console-footer">
+            <span class="log-chip log-chip--exito">Éxito</span>
+            <span class="log-chip log-chip--advertencia">Advertencia</span>
+            <span class="log-chip log-chip--error">Error</span>
+            <span class="log-chip log-chip--info">Info</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <p class="mb-0">
+        Prototipo académico · Desarrollado por Nicolas Gamba Moreno ·
+        Estado en memoria: recargar la página restaura el inventario inicial.
+      </p>
+    </footer>
+  </main>
+
+  <!-- ======================================================================
+       MODAL INFORMATIVA: reinicio de la demo
+       ====================================================================== -->
+  <div
+    class="modal fade"
+    id="modalReinicio"
+    tabindex="-1"
+    data-bs-backdrop="static"
+    aria-labelledby="modalReinicioTitulo"
+    aria-describedby="modalReinicioDescripcion"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-tfo">
+        <div class="modal-header">
+          <div class="d-flex align-items-center gap-2">
+            <span class="modal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7" />
+                <path d="M3 4v5h5" />
+              </svg>
+            </span>
+            <h2 class="modal-title" id="modalReinicioTitulo">Reiniciar la demo</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body">
+          <p id="modalReinicioDescripcion">
+            El prototipo vuelve a su estado inicial para poder repetir la prueba desde cero:
+          </p>
+          <ul class="lista-reinicio">
+            <li>El <strong>kardex</strong> recupera las cantidades iniciales de cada ingrediente.</li>
+            <li>La <strong>bandeja de ventas</strong> queda vacía y los contadores vuelven a cero.</li>
+            <li>La <strong>consola de registros</strong> se reinicia y deja constancia del reinicio.</li>
+            <li>El <strong>mapeo de recetas (BOM)</strong> no se modifica.</li>
+          </ul>
+          <p class="modal-nota mb-0">
+            Todo ocurre en memoria y solo afecta a esta pestaña: no se envía nada a Odoo ni al inventario real.
+          </p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary btn-reset" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+          <button type="button" class="btn btn-sync" id="btnConfirmarReinicio">
+            Sí, reiniciar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap: modal y utilidades (vendorizado) -->
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- Lógica de negocio y manipulación del DOM -->
+  <script src="app.js"></script>
+</body>
+</html>
