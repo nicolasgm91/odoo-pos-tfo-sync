@@ -329,5 +329,5 @@ constructor() {
 
 - Cockburn, A. (2005). *Hexagonal architecture*. https://alistair.cockburn.us/hexagonal-architecture/
 - Hohpe, G., & Woolf, B. (2004). *Idempotent Receiver*. Enterprise Integration Patterns. https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html
-- Microsoft. (2026). *The TypeScript Handbook*. https://www.typescriptlang.org/handbook/
+- Microsoft. (2026). *The TypeScript Handbook*. https://www.typescriptlang.org/docs/handbook/
 - Odoo S.A. (2026). *External API Documentation (v19.0)*. https://www.odoo.com/documentation/19.0/developer/reference/external_api.html
